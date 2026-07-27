@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Surprise For Riya</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: #080112;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(153, 0, 115, 0.45) 0%, rgba(45, 6, 68, 0.75) 50%, rgba(8, 1, 18, 0.98) 100%);
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.4;
+            pointer-events: none;
+            animation: pulseOrb 7s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 280px; height: 280px; background: #ff007f; top: 8%; left: 8%; }
+        .orb-2 { width: 320px; height: 320px; background: #8e2de2; bottom: 8%; right: 8%; animation-delay: -3.5s; }
+
+        @keyframes pulseOrb {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+
+        /* Floating Hearts */
+        .bg-heart-item {
+            position: absolute;
+            color: rgba(255, 128, 191, 0.6);
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, opacity;
+            animation: smoothFloatFull linear forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 0, 128, 0.7));
+        }
+
+        @keyframes smoothFloatFull {
+            0% { transform: translateY(105vh) scale(0.5) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-15vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glass Card */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 38px 26px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(255, 153, 204, 0.35);
+            text-align: center;
+            width: 88%;
+            max-width: 350px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 102, 178, 0.25);
+        }
+
+        /* MISS RIYA TITLE - UPDATED TO BRIGHT YELLOW & GOLDEN GLOW */
+        .stylish-riya {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            color: #ffe600;
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 0 0 15px rgba(255, 230, 0, 0.85), 0 0 30px rgba(255, 165, 0, 0.6);
+            margin-bottom: 2px;
+        }
+
+        .stylish-sender {
+            font-family: 'Dancing Script', cursive;
+            color: #ff99cc;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+        }
+
+        .subtitle {
+            color: #f0e6ff;
+            font-size: 13px;
+            font-weight: 300;
+            margin-bottom: 28px;
+            opacity: 0.9;
+        }
+
+        .pulse-btn {
+            position: relative;
+            padding: 15px 32px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff007f, #ff529a);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.5);
+            outline: none;
+            transition: transform 0.15s ease;
+        }
+
+        .pulse-btn:active { transform: scale(0.93); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(5, 0, 12, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-wrapper { position: relative; width: 88%; max-width: 360px; }
+
+        .letter-modal {
+            background: linear-gradient(145deg, #ffffff, #fff2f8);
+            color: #2b1820;
+            width: 100%;
+            max-height: 75vh;
+            border-radius: 26px;
+            padding: 38px 22px 22px 22px;
+            box-shadow: 0 25px 60px rgba(255, 0, 127, 0.45);
+            text-align: center;
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.3s ease;
+            display: flex; flex-direction: column;
+            position: relative; z-index: 10;
+        }
+
+        .modal-overlay.active .letter-modal { transform: translateY(0) scale(1); }
+
+        .bear-top {
+            position: absolute;
+            top: -46px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 46px;
+            z-index: 20;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+            animation: bounceBear 2s infinite ease-in-out;
+        }
+
+        .bear-bottom-left {
+            position: absolute;
+            bottom: -22px;
+            left: -12px;
+            font-size: 40px;
+            z-index: 20;
+            transform: rotate(-15deg);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+            animation: swingBearLeft 3s infinite ease-in-out;
+        }
+
+        .bear-bottom-right {
+            position: absolute;
+            bottom: -22px;
+            right: -12px;
+            font-size: 40px;
+            z-index: 20;
+            transform: rotate(15deg);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+            animation: swingBearRight 3s infinite ease-in-out;
+        }
+
+        @keyframes bounceBear {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        @keyframes swingBearLeft {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(-5deg); }
+        }
+
+        @keyframes swingBearRight {
+            0%, 100% { transform: rotate(15deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .dnr-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff007f, #ff529a);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(255, 0, 127, 0.35);
+        }
+
+        .letter-header {
+            font-family: 'Dancing Script', cursive;
+            color: #ff007f;
+            font-size: 34px;
+            margin-top: 4px;
+        }
+
+        .sender-tag {
+            font-size: 13px;
+            color: #8e2de2;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .scrollable-body {
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #4a2c3d;
+            touch-action: pan-y;
+        }
+
+        .scrollable-body::-webkit-scrollbar { width: 4px; }
+        .scrollable-body::-webkit-scrollbar-thumb { background: #ff80bf; border-radius: 10px; }
+
+        .letter-p { margin-bottom: 14px; }
+        .highlight { color: #ff007f; font-weight: 600; }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff007f, #ff4d94);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 18px rgba(255, 0, 127, 0.4);
+            align-self: center;
+        }
+
+        /* TAP PARTICLES */
+        .tap-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 200;
+            font-size: 22px;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8));
+            will-change: transform, opacity;
+            animation: tapFlowerBloom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes tapFlowerBloom {
+            0% { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 1; }
+            50% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(180deg); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 20px)) scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        .flower-item {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 150;
+            will-change: transform;
+            animation: showerFall linear forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 102, 178, 0.5));
+        }
+
+        @keyframes showerFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- HOMEPAGE CARD -->
+    <div class="glass-card">
+        <h1 class="stylish-riya">Miss Riya &#10024;</h1>
+        <div class="stylish-sender">From: Dilkhush &#128150;</div>
+        <p class="subtitle">A special heartfelt note created just for you!</p>
+        <button class="pulse-btn" id="mainLoveBtn">Click Me &#10084;&#65039; &#128140;</button>
+    </div>
+
+    <!-- LETTER MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-wrapper">
+            
+            <div class="bear-top">&#129528;</div>
+            <div class="bear-bottom-left">&#129528;</div>
+            <div class="bear-bottom-right">&#129528;&#127872;</div>
+
+            <div class="letter-modal">
+                <div>
+                    <span class="dnr-badge">D + R &#10084;&#65039;</span>
+                </div>
+                <h2 class="letter-header">Dearest Riya &#128150;</h2>
+                <div class="sender-tag">From: Dilkhush &#10024;</div>
+
+                <div class="scrollable-body" id="scrollableContent">
+                    <p class="letter-p">Hey <span class="highlight">Riya</span>! &#10024;</p>
+
+                    <p class="letter-p">I just wanted to take a little moment out of today to write something really special for you. Honestly, having someone as sweet, kind, and inspiring as you in life is a true blessing! &#127800;</p>
+
+                    <p class="letter-p">Your beautiful smile has this amazing superpower to instantly brighten up any dull day and bring genuine warmth to everyone around you. Never forget how truly unique and wonderful you are! &#128171;</p>
+
+                    <p class="letter-p">Life gets busy, but every single day, I find myself wishing you endless happiness, peace, success, and all the magical moments you so rightfully deserve. You are exceptionally strong, caring, and capable of achieving anything you set your heart on! &#127775;</p>
+
+                    <p class="letter-p">Thank you for simply being <span class="highlight">YOU</span>—for your positivity, your laughter, and the bright energy you share. I value our connection more than words can ever fully express! &#128149;</p>
+
+                    <p class="letter-p">Missing you so much today! Sending you a gigantic virtual hug, tons of love, and a sky full of smiles! &#129303;&#10024;&#128150;</p>
+                </div>
+
+                <button class="close-btn" id="closeModalBtn">Close With Love &#10024;</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let lastTapTime = 0;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playPopSound() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.07);
+
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.07);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.07);
+            } catch(e) {}
+        }
+
+        function speakLoveVoice() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const message = new SpeechSynthesisUtterance("I Love You Riya");
+                message.pitch = 1.2;
+                message.rate = 0.85;
+                message.volume = 1.0;
+                message.lang = 'en-US';
+                window.speechSynthesis.speak(message);
+            }
+        }
+
+        function createTapParticle(x, y) {
+            const flowersAndHearts = ['🌸', '🌺', '🌷', '🌹', '💖', '✨', '💐'];
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'tap-particle';
+                particle.innerHTML = flowersAndHearts[Math.floor(Math.random() * flowersAndHearts.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const dx = (Math.random() - 0.5) * 110 + 'px';
+                const dy = (Math.random() - 0.5) * 110 + 'px';
+                particle.style.setProperty('--dx', dx);
+                particle.style.setProperty('--dy', dy);
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => { particle.remove(); }, 600);
+            }
+        }
+
+        let isTouchingScroll = false;
+        const scrollContainer = document.getElementById('scrollableContent');
+
+        scrollContainer.addEventListener('touchstart', () => { isTouchingScroll = true; }, {passive: true});
+        scrollContainer.addEventListener('touchend', () => { setTimeout(() => { isTouchingScroll = false; }, 100); }, {passive: true});
+
+        document.addEventListener('pointerdown', function(e) {
+            const now = Date.now();
+            if (now - lastTapTime < 180) return;
+            lastTapTime = now;
+
+            if (isTouchingScroll || e.target.closest('#scrollableContent') || e.target.closest('.pulse-btn') || e.target.closest('.close-btn')) return;
+            
+            initAudio();
+            playPopSound();
+            createTapParticle(e.clientX, e.clientY);
+        });
+
+        function createSmoothBackgroundHearts() {
+            const heartList = ['❤️', '💖', '💕', '✨', '💗', '🌸'];
+            setInterval(() => {
+                if (document.hidden) return;
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart-item';
+                heart.innerHTML = heartList[Math.floor(Math.random() * heartList.length)];
+                heart.style.left = Math.random() * 95 + 'vw';
+                
+                const duration = Math.random() * 3 + 5;
+                heart.style.animationDuration = duration + 's';
+                heart.style.fontSize = (Math.random() * 10 + 16) + 'px';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, duration * 1000);
+            }, 280);
+        }
+
+        function triggerFlowerShower() {
+            const items = ['🌸', '🌺', '💖', '✨', '🎉', '💕', '🌷', '🌹'];
+            let count = 0;
+            function spawnFlower() {
+                if (count >= 30) return;
+                const flower = document.createElement('div');
+                flower.className = 'flower-item';
+                flower.innerHTML = items[Math.floor(Math.random() * items.length)];
+                flower.style.left = Math.random() * 95 + 'vw';
+                flower.style.fontSize = (Math.random() * 10 + 18) + 'px';
+                const duration = Math.random() * 1.8 + 2.5;
+                flower.style.animationDuration = duration + 's';
+                document.body.appendChild(flower);
+                setTimeout(() => { flower.remove(); }, duration * 1000);
+                count++;
+                setTimeout(spawnFlower, 60);
+            }
+            spawnFlower();
+        }
+
+        const mainBtn = document.getElementById('mainLoveBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        mainBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            initAudio();
+            playPopSound();
+            speakLoveVoice();
+            triggerFlowerShower();
+            modalOverlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            playPopSound();
+            modalOverlay.classList.remove('active');
+        });
+
+        createSmoothBackgroundHearts();
+    </script>
+</body>
+</html>
+e');
+        });
+
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            playPopSound();
+            modalOverlay.classList.remove('active');
+        });
+
+        createSmoothBackgroundHearts();
+    </script>
+</body>
+</html>
